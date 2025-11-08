@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>캐릭터와 대화하기</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/chat.js"></script>
+  </head>
+  <body id="page" class="theme-deobi">
+    <div class="bg-wrap" aria-hidden="true">
+      <video id="bgVideo" autoplay muted loop playsinline></video>
+      <div class="bg-dim"></div>
+    </div>
+    <header class="container topbar">
+      <a href="/" class="back">← 캐릭터 선택으로</a>
+      <h1 id="charTitle">더비 (폭염)</h1>
+    </header>
+
+    <main class="container chat-layout">
+      <aside class="char-side">
+        <img id="charImg" class="char-img" src="/assets/character/deobi.png" alt="캐릭터 이미지" />
+      </aside>
+      <section class="chat-side">
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <form id="chatForm" class="composer" autocomplete="off">
+          <input id="chatInput" type="text" placeholder="메시지를 입력해요" required maxlength="200" />
+          <button id="sendBtn" type="submit">보내기</button>
+        </form>
+      </section>
+    </main>
+  </body>
+  </html>
