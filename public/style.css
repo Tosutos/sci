@@ -88,9 +88,27 @@ body{margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, "Noto Sa
 .composer button{background:var(--main)}
 
 /* Responsive */
+/* Tablet tweaks */
+@media (max-width: 1024px){
+  .chat-layout{grid-template-columns:220px 1fr; gap:12px; height:calc(100vh - 180px)}
+  .char-img{max-width:180px}
+}
+
+/* Mobile-first chat focus */
 @media (max-width: 800px){
-  .chat-layout{grid-template-columns:1fr; height:calc(100vh - 210px)}
-  .char-img{max-width:200px}
+  .container{padding:12px}
+  .topbar{gap:8px}
+  .chat-layout{grid-template-columns:1fr; height:calc(100vh - 110px)}
+  @supports (height: 100dvh){
+    .chat-layout{height:calc(100dvh - 110px)}
+  }
+  .char-side{display:none}
+  .chat-side{gap:8px}
+  .messages{font-size:16px; line-height:1.5}
+  .composer{position:sticky; bottom:0; padding:8px; border-radius:12px; background:rgba(255,255,255,.85); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); margin-top:auto}
+  .composer input{padding:12px}
+  .composer button{padding:12px 14px}
+  body{padding-bottom:env(safe-area-inset-bottom)}
 }
 
 @media (max-width: 640px){
